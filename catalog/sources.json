@@ -1,0 +1,858 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_version": "0.1.0",
+  "review_date": "2026-12-26",
+  "status": "planning_catalog_no_measurements",
+  "unit_policy": "Variable descriptions are adapter candidates. Payload units, scale/offset, fill values and product handbook must be verified before admission.",
+  "sources": [
+    {
+      "id": "power",
+      "name": "NASA POWER daily",
+      "publisher": "NASA",
+      "documentation_url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "access_url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "phase": "MVP",
+      "variable_definitions_and_units": "T2M: air temperature at 2 m [degC]; RH2M: relative humidity at 2 m [%]; PRECTOTCORR: corrected precipitation rate [mm/day]; ALLSKY_SFC_SW_DWN: downward shortwave energy [kWh/m2/day for selected community; confirm metadata]",
+      "coverage": "Global gridded; parameter-specific periods; daily API documents availability from 1981, but do not assume each variable spans it",
+      "cadence_and_latency": "Daily aggregation; near-real-time end varies by parameter; observed publication lag not measured",
+      "authentication_and_access": "Public API; no key in documented example; respect request and parameter limits",
+      "licensing_and_attribution": "NASA product citation/acknowledgment and upstream restrictions must be recorded; no blanket license inferred",
+      "quality_and_missingness": "Fill values, native grid support, modeled/reanalysis inputs, time standard and daily completeness; not local station truth",
+      "version_policy": "API response version and upstream product versions unpinned; record response metadata",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "nws",
+      "name": "NWS observations",
+      "publisher": "NOAA",
+      "documentation_url": "https://www.weather.gov/documentation/services-web-api",
+      "access_url": "https://api.weather.gov",
+      "phase": "MVP",
+      "variable_definitions_and_units": "Station temperature [unitCode in payload], wind speed [payload unit], relative humidity [%]; normalize only from metadata",
+      "coverage": "US NWS service areas; station-specific history",
+      "cadence_and_latency": "Station reporting and publication vary; latest is not guaranteed current",
+      "authentication_and_access": "Descriptive User-Agent; no paid API; rate limits apply",
+      "licensing_and_attribution": "API documentation states open data free for any purpose; retain agency attribution",
+      "quality_and_missingness": "Nulls, station outages, QC flags, observation timestamp and station distance; exclude forecast routes in initial scope",
+      "version_policy": "API schema/product versions captured per response",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "cdo",
+      "name": "Climate Data Online",
+      "publisher": "NOAA NCEI",
+      "documentation_url": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
+      "access_url": "https://www.ncei.noaa.gov/cdo-web/api/v2/",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Daily maximum/minimum air temperature and precipitation; units/scales depend on dataset and selected units",
+      "coverage": "Global station archive; exact station/date coverage from dataset metadata",
+      "cadence_and_latency": "Daily/monthly datasets; publication and revision delay vary",
+      "authentication_and_access": "Token required; documented request quotas; no token acquired",
+      "licensing_and_attribution": "Review dataset use constraints and citation; government hosting alone is not a license determination",
+      "quality_and_missingness": "Station changes, flags, gaps, accumulation periods and unit scaling must be decoded",
+      "version_policy": "CDO API v2; select and pin dataset/version separately",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "usgs_water",
+      "name": "USGS Water Data OGC API",
+      "publisher": "USGS",
+      "documentation_url": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+      "access_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
+      "phase": "MVP",
+      "variable_definitions_and_units": "Discharge [source unit e.g. ft3/s; normalize m3/s]; gage height [ft or m, local datum]",
+      "coverage": "US monitoring locations; start/end differ by station and parameter",
+      "cadence_and_latency": "Continuous measurements and daily values; sensor and reporting intervals differ; provisional records can change",
+      "authentication_and_access": "Public queries; API key provides higher limits per docs; no key acquired",
+      "licensing_and_attribution": "Record USGS attribution and collection use constraints before redistribution",
+      "quality_and_missingness": "Provisional/approved flags, ice/maintenance, censoring, datum changes; gage height is not absolute elevation",
+      "version_policy": "OGC API v1; preserve collection/schema and record revision",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "usgs_quality",
+      "name": "USGS water quality samples",
+      "publisher": "USGS",
+      "documentation_url": "https://api.waterdata.usgs.gov/docs/",
+      "access_url": "https://api.waterdata.usgs.gov",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Water temperature [degC], dissolved oxygen [mg/L], analyte concentration [reported unit]; analyte/method/fraction required",
+      "coverage": "Sample sites and campaigns; no continuous universal coverage",
+      "cadence_and_latency": "Irregular sample collection and laboratory release; latency unmeasured",
+      "authentication_and_access": "Official Samples API discovery; exact routes and current auth to validate",
+      "licensing_and_attribution": "Review collection rights and attribution including partner records",
+      "quality_and_missingness": "Detection limits, censored results, sample medium, methods and contamination flags; no drinking-safety claim",
+      "version_policy": "Select schema, method code and result revision before adapter enablement",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "sentinel2",
+      "name": "Copernicus Sentinel-2",
+      "publisher": "ESA / European Commission / CDSE",
+      "documentation_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2",
+      "access_url": "https://dataspace.copernicus.eu",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "L2A surface reflectance [dimensionless, apply scale/offset]; derived NDVI [(NIR-red)/(NIR+red), dimensionless]",
+      "coverage": "Land/coastal acquisitions; mission history and tile coverage vary; 10/20/60 m bands must not be conflated",
+      "cadence_and_latency": "Nominal repeat acquisition does not ensure cloud-free imagery; processing delay to measure",
+      "authentication_and_access": "CDSE registration/OAuth may be required for downloads; catalogue and service quotas differ",
+      "licensing_and_attribution": "Copernicus Sentinel data terms; retain product attribution; hosted processing quotas are separate",
+      "quality_and_missingness": "Cloud/shadow/snow masks, saturation, atmospheric correction, processing baseline changes; no direct crop-yield truth",
+      "version_policy": "Pin product ID, processing baseline, band definitions and granule revision",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "cop_dem",
+      "name": "Copernicus DEM",
+      "publisher": "ESA / Copernicus",
+      "documentation_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "access_url": "https://dataspace.copernicus.eu",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Digital surface elevation [m]; vertical datum and horizontal CRS must be read from product handbook",
+      "coverage": "GLO-30/GLO-90 global instances; EEA-10 access restricted; gaps filled from other acquisitions",
+      "cadence_and_latency": "Mostly static multi-year acquisition; versioned releases, not live terrain",
+      "authentication_and_access": "Registered access described for GLO-30/90; eligibility differs for EEA-10",
+      "licensing_and_attribution": "Product-specific DEM license and attribution; review before serving tiles",
+      "quality_and_missingness": "DSM includes vegetation/buildings; void filling, water flattening, seams, datum and vertical error",
+      "version_policy": "Pin instance, release, tile ID, source acquisition and handbook revision",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "imerg",
+      "name": "GPM IMERG",
+      "publisher": "NASA",
+      "documentation_url": "https://gpm.nasa.gov/data/imerg",
+      "access_url": "https://gpm.nasa.gov/data/directory",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Precipitation rate [mm/h]; accumulated precipitation [mm] requires valid integration intervals",
+      "coverage": "Broad global satellite-derived coverage; exact latitude/time coverage depends on release",
+      "cadence_and_latency": "Subdaily products; Early/Late/Final have different delays; no fixed latency promised here",
+      "authentication_and_access": "Distribution route may require Earthdata Login; discover exact collection before fetch",
+      "licensing_and_attribution": "GPM data policy and collection DOI/citation to record",
+      "quality_and_missingness": "Retrieval uncertainty, snow/orography/coasts, gauge adjustment; never splice runs without labels",
+      "version_policy": "Select exact collection/version and run class; not pinned",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "smap",
+      "name": "SMAP soil moisture",
+      "publisher": "NASA JPL / NSIDC",
+      "documentation_url": "https://smap.jpl.nasa.gov/data/",
+      "access_url": "https://nsidc.org/data/smap",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Volumetric surface soil moisture [m3/m3]; freeze/thaw [categorical]; depth/product definition required",
+      "coverage": "Global land with masks; EASE-Grid and posting depend on product",
+      "cadence_and_latency": "L2 half-orbit; L3 daily composites; L4 modeled products have different time support",
+      "authentication_and_access": "NASA DAAC access; Earthdata Login may be required",
+      "licensing_and_attribution": "Collection terms and DOI/citation required",
+      "quality_and_missingness": "Frozen ground, vegetation, RFI, open water; distinguish retrieval from assimilated model estimates",
+      "version_policy": "Pin collection, release, grid and retrieval flags; not pinned",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "firms",
+      "name": "FIRMS active fire detections",
+      "publisher": "NASA LANCE",
+      "documentation_url": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "access_url": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Thermal hotspot detection [event]; fire radiative power [MW where provided]",
+      "coverage": "Sensor-dependent satellite swaths; NRT and standard products differ",
+      "cadence_and_latency": "Overpass and NRT publication vary; archive completeness must be checked",
+      "authentication_and_access": "MAP_KEY required for relevant API routes; quota and route availability apply",
+      "licensing_and_attribution": "Record sensor/product citation and FIRMS use terms",
+      "quality_and_missingness": "Clouds, missed overpasses, false positives, confidence flags; hotspot is not burned area or predicted spread",
+      "version_policy": "API page reports 4.3.2 at review; pin sensor and processing product independently",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "s5p",
+      "name": "Sentinel-5P atmospheric composition",
+      "publisher": "ESA / Copernicus",
+      "documentation_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-5p",
+      "access_url": "https://dataspace.copernicus.eu",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "NO2 column [mol/m2 in selected L2 product; confirm]; ozone/other species use product-specific column units",
+      "coverage": "Global orbital swaths; L2 availability described from April 2018",
+      "cadence_and_latency": "Daily global observation goal; cloud/QA filtering limits usable samples; run-specific latency",
+      "authentication_and_access": "CDSE product discovery and download authentication/quotas to validate",
+      "licensing_and_attribution": "Copernicus product terms and processor citation required",
+      "quality_and_missingness": "Column abundance is not ground-level exposure; clouds, QA thresholds, averaging kernels and bias",
+      "version_policy": "Pin processor, run type, species, QA threshold and product baseline",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "ocean",
+      "name": "NASA Ocean Color",
+      "publisher": "NASA OB.DAAC",
+      "documentation_url": "https://oceancolor.gsfc.nasa.gov/",
+      "access_url": "https://oceancolor.gsfc.nasa.gov/",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Candidate chlorophyll-a [mg/m3] and remote-sensing reflectance [sr-1]; exact product contracts unverified",
+      "coverage": "Candidate global ocean products; selected sensor and release unresolved",
+      "cadence_and_latency": "Product-dependent orbit/composite intervals; latency unknown",
+      "authentication_and_access": "Access and authentication not verified in this review",
+      "licensing_and_attribution": "License/citation review pending; do not redistribute or train yet",
+      "quality_and_missingness": "Cloud, glint, atmospheric correction, coastal optical complexity; specifications pending",
+      "version_policy": "Unselected; do not enable adapter",
+      "validation": {
+        "status": "documentation_unavailable",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "seaice",
+      "name": "Sea Ice Index",
+      "publisher": "NSIDC / NOAA",
+      "documentation_url": "https://nsidc.org/data/seaice_index",
+      "access_url": "https://nsidc.org/data/seaice_index",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Sea ice extent [km2, source files may scale to million km2]; concentration [%]",
+      "coverage": "Arctic/Antarctic hemispheric series; viewer describes records since 1979",
+      "cadence_and_latency": "Daily/monthly products; publication lag and revisions require file metadata",
+      "authentication_and_access": "Public viewer/files; exact distribution route to pin",
+      "licensing_and_attribution": "NSIDC dataset terms, citation and version DOI required",
+      "quality_and_missingness": "Pole hole, land/coastal contamination, sensor transitions; extent differs from area",
+      "version_policy": "Select source dataset version, not just viewer; page notes Basic service level",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "swpc",
+      "name": "Observed solar wind",
+      "publisher": "NOAA SWPC",
+      "documentation_url": "https://www.spaceweather.gov/products/solar-wind",
+      "access_url": "https://services.swpc.noaa.gov",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Magnetic field [nT], plasma speed [km/s], density [particles/cm3]; coordinate frame required",
+      "coverage": "Spacecraft sampling near upstream locations; not a terrestrial spatial grid",
+      "cadence_and_latency": "Operational streams; interruptions and spacecraft substitution possible; measure age",
+      "authentication_and_access": "Public product service; exact observed-only JSON route/schema to pin",
+      "licensing_and_attribution": "NOAA use/citation conditions and upstream spacecraft attribution to retain",
+      "quality_and_missingness": "Operational quality; outages, source switching, flags not universally exposed; no propagation or impact model",
+      "version_policy": "Pin spacecraft, field frame and product schema per retrieval",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "cdaweb",
+      "name": "CDAWeb heliophysics",
+      "publisher": "NASA SPDF",
+      "documentation_url": "https://cdaweb.gsfc.nasa.gov/",
+      "access_url": "https://cdaweb.gsfc.nasa.gov",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Magnetic/electric fields and plasma variables with CDF metadata units; frame and instrument essential",
+      "coverage": "Selected public mission datasets; inventory determines exact coverage",
+      "cadence_and_latency": "Mission-dependent updates and reprocessing; only latest versions may be preserved upstream",
+      "authentication_and_access": "Public archive and documented access methods; bounded subsets",
+      "licensing_and_attribution": "Dataset PI/mission acknowledgment, DOI and terms must be retained",
+      "quality_and_missingness": "CDF fill flags, calibration, coordinate frames, gaps; retain bytes as upstream versions change",
+      "version_policy": "Pin dataset ID, CDF version, instrument and checksum",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "pds",
+      "name": "Planetary Data System",
+      "publisher": "NASA",
+      "documentation_url": "https://pds.nasa.gov/",
+      "access_url": "https://pds.nasa.gov",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Product-specific radiance/reflectance/elevation units; planetary body, reference frame and datum required",
+      "coverage": "Planetary mission archives; no universal time/spatial coverage",
+      "cadence_and_latency": "Mission release schedule; historical products, not live spacecraft control",
+      "authentication_and_access": "Public archive; select node/product; no paid service required for public access",
+      "licensing_and_attribution": "Product labels, authorship/citations and image-specific rights reviewed per collection",
+      "quality_and_missingness": "Calibration, missing lines, geometry, processing level; Earth CRS invalid for planetary coordinates",
+      "version_policy": "Pin PDS logical identifier/version identifier and label checksum",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "heasarc",
+      "name": "HEASARC astronomy archive",
+      "publisher": "NASA GSFC",
+      "documentation_url": "https://heasarc.gsfc.nasa.gov/docs/archive.html",
+      "access_url": "https://heasarc.gsfc.nasa.gov",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Event counts [count], count rate [count/s], calibrated flux [product-specific]; instrument response required",
+      "coverage": "Public mission pointings/catalogues; proprietary periods and coverage vary",
+      "cadence_and_latency": "Archive releases and reprocessing, no universal streaming cadence",
+      "authentication_and_access": "Public archive/catalog APIs; restrict to released products",
+      "licensing_and_attribution": "Mission acknowledgment, paper/data citations and release terms to review",
+      "quality_and_missingness": "Good-time intervals, exposure, detector/background response, sky frame; not calibrated by an LLM",
+      "version_policy": "Pin observation ID, calibration database revision, FITS headers and product version",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "gistemp",
+      "name": "GISTEMP v4",
+      "publisher": "NASA GISS",
+      "documentation_url": "https://data.giss.nasa.gov/gistemp/",
+      "access_url": "https://data.giss.nasa.gov/gistemp/",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Surface temperature anomaly [degC relative to defined baseline]; not absolute local temperature",
+      "coverage": "Global/zonal products; file-specific date range and baseline",
+      "cadence_and_latency": "Monthly update around the 10th per documentation; past months can be revised",
+      "authentication_and_access": "Public downloadable files",
+      "licensing_and_attribution": "GISTEMP citation and upstream data references required",
+      "quality_and_missingness": "Spatial sampling, baseline and uncertainty; revisions require new asset version",
+      "version_policy": "v4 analysis; capture file retrieval date and checksum for each revision",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    },
+    {
+      "id": "quakes",
+      "name": "USGS earthquake catalogue",
+      "publisher": "USGS",
+      "documentation_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "access_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "phase": "roadmap",
+      "variable_definitions_and_units": "Magnitude [dimensionless with magnitude type]; depth [km]; occurrence time [UTC]",
+      "coverage": "Global catalogue with detection/completeness varying by network/time",
+      "cadence_and_latency": "Event-driven publication and revisions; historical query for initial use",
+      "authentication_and_access": "Public FDSN API; bounded queries; feeds recommended for real-time display",
+      "licensing_and_attribution": "Retain USGS and contributing-network attribution and catalogue terms",
+      "quality_and_missingness": "Uncertainty, automatic/reviewed status, magnitude type and event revisions; no impact prediction",
+      "version_policy": "FDSN endpoint v1; record event ID and update time",
+      "validation": {
+        "status": "documentation_reviewed",
+        "reviewed_at": "2026-12-26",
+        "method": "Official documentation page review via web tool; no data payload fetched",
+        "endpoint_tested": false,
+        "ingested": false,
+        "scientifically_validated": false
+      },
+      "product_version": null,
+      "provenance_requirements": [
+        "canonical request without credentials",
+        "retrieval time UTC",
+        "publisher product and version identifiers",
+        "original bytes SHA-256",
+        "original unit and fill/QA definitions",
+        "license and citation snapshot",
+        "adapter and method versions"
+      ],
+      "admission_gate": "Pin exact product/version, review rights, fetch bounded sample, validate units/QA/coverage and record evidence before enabling"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "weather_heat",
+      "name": "Regional weather and heat",
+      "phase": "MVP",
+      "source_ids": [
+        "power",
+        "nws"
+      ],
+      "scope": "Historical temperature/humidity context; no medical heat-risk or impact prediction",
+      "implemented": false
+    },
+    {
+      "id": "climate",
+      "name": "Climate variability",
+      "phase": "roadmap",
+      "source_ids": [
+        "gistemp",
+        "cdo"
+      ],
+      "scope": "Defined baseline anomalies; distinguish climate from short weather windows",
+      "implemented": false
+    },
+    {
+      "id": "precipitation",
+      "name": "Precipitation",
+      "phase": "MVP",
+      "source_ids": [
+        "power",
+        "imerg"
+      ],
+      "scope": "POWER daily context first; IMERG only after independent product admission",
+      "implemented": false
+    },
+    {
+      "id": "hydrology",
+      "name": "River hydrology",
+      "phase": "MVP",
+      "source_ids": [
+        "usgs_water"
+      ],
+      "scope": "Observed discharge/stage history; no flood forecasting",
+      "implemented": false
+    },
+    {
+      "id": "water_quality",
+      "name": "Water quality",
+      "phase": "roadmap",
+      "source_ids": [
+        "usgs_quality"
+      ],
+      "scope": "Reported analytes and sampling context; no potability determination",
+      "implemented": false
+    },
+    {
+      "id": "soil_moisture",
+      "name": "Soil moisture",
+      "phase": "roadmap",
+      "source_ids": [
+        "smap"
+      ],
+      "scope": "Masked retrievals and documented depth",
+      "implemented": false
+    },
+    {
+      "id": "vegetation",
+      "name": "Vegetation and agriculture context",
+      "phase": "roadmap",
+      "source_ids": [
+        "sentinel2"
+      ],
+      "scope": "Reflectance/NDVI history; no unvalidated crop yield or species inference",
+      "implemented": false
+    },
+    {
+      "id": "land_cover",
+      "name": "Land cover change",
+      "phase": "roadmap",
+      "source_ids": [
+        "sentinel2"
+      ],
+      "scope": "Validated classes/area change with uncertainty",
+      "implemented": false
+    },
+    {
+      "id": "fire",
+      "name": "Thermal fire observations",
+      "phase": "roadmap",
+      "source_ids": [
+        "firms"
+      ],
+      "scope": "Past detections only; no spread/impact prediction",
+      "implemented": false
+    },
+    {
+      "id": "atmosphere",
+      "name": "Atmospheric composition",
+      "phase": "roadmap",
+      "source_ids": [
+        "s5p"
+      ],
+      "scope": "Column products; no individual exposure estimate",
+      "implemented": false
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean color",
+      "phase": "roadmap",
+      "source_ids": [
+        "ocean"
+      ],
+      "scope": "Blocked until documentation and product contract verified",
+      "implemented": false
+    },
+    {
+      "id": "cryosphere",
+      "name": "Cryosphere",
+      "phase": "roadmap",
+      "source_ids": [
+        "seaice"
+      ],
+      "scope": "Extent/concentration context with correct units",
+      "implemented": false
+    },
+    {
+      "id": "terrain",
+      "name": "Terrain and surface elevation",
+      "phase": "roadmap",
+      "source_ids": [
+        "cop_dem"
+      ],
+      "scope": "Actual DSM-backed 3D only after datum/license/QA gates",
+      "implemented": false
+    },
+    {
+      "id": "geology",
+      "name": "Seismic history",
+      "phase": "roadmap",
+      "source_ids": [
+        "quakes"
+      ],
+      "scope": "Historical catalogue explanation; no hazard or impact prediction",
+      "implemented": false
+    },
+    {
+      "id": "solar_resource",
+      "name": "Solar resource context",
+      "phase": "MVP",
+      "source_ids": [
+        "power"
+      ],
+      "scope": "Optional passive daily irradiance context; no plant output guarantee",
+      "implemented": false
+    },
+    {
+      "id": "space_weather",
+      "name": "Observed space weather",
+      "phase": "roadmap",
+      "source_ids": [
+        "swpc"
+      ],
+      "scope": "Observed solar wind only; no propagation/impact predictions",
+      "implemented": false
+    },
+    {
+      "id": "magnetosphere",
+      "name": "Magnetosphere and plasma",
+      "phase": "roadmap",
+      "source_ids": [
+        "cdaweb"
+      ],
+      "scope": "Historical public instrument data with coordinate frames",
+      "implemented": false
+    },
+    {
+      "id": "planetary",
+      "name": "Planetary science",
+      "phase": "roadmap",
+      "source_ids": [
+        "pds"
+      ],
+      "scope": "Archived measurements; no navigation or targeting",
+      "implemented": false
+    },
+    {
+      "id": "astronomy",
+      "name": "Astronomical observations",
+      "phase": "roadmap",
+      "source_ids": [
+        "heasarc"
+      ],
+      "scope": "Released archival data and documented calibration",
+      "implemented": false
+    },
+    {
+      "id": "space_equipment",
+      "name": "Space Life Science equipment telemetry",
+      "phase": "roadmap",
+      "source_ids": [],
+      "scope": "Only benign equipment temperature/power/uptime; blocked: no specific licensed public feed identified",
+      "implemented": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "cortexx-earth-space-foundations",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local foundation tooling only; no web application",
+  "engines": { "node": "24.22.1", "npm": "11.19.1" },
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "check": "python scripts/validate_repo.py",
+    "supabase:version": "supabase --version"
+  },
+  "devDependencies": { "supabase": "3.8.0" }
+}

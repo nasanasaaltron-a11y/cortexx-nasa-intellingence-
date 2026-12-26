@@ -1,0 +1,36 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+.aws/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+# Dependencies, build output, caches
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+coverage/
+
+# Scientific assets and local operation state
+data/raw/
+data/processed/
+artifacts/
+local-data/
+validation-output/
+*.log
+*.dump
+*.sqlite*
+.DS_Store
+Thumbs.db

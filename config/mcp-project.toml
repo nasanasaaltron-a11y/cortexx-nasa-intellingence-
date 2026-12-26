@@ -1,0 +1,20 @@
+# Reviewed project-scoped Codex configuration; no credentials.
+# Copy to .codex/config.toml only in this new project after review.
+[mcp_servers.nasa_power]
+url = "https://power.larc.nasa.gov/mcp/"
+enabled = true
+startup_timeout_sec = 30
+tool_timeout_sec = 45
+default_tools_approval_mode = "writes"
+enabled_tools = ["get_daily_data", "get_monthly_data", "get_climatology_data", "get_parameter", "get_parameters", "get_last_available", "search_docs", "get_doc_summaries"]
+disabled_tools = ["write_zarr_access"]
+
+# Anonymous public Hub reads only; no token or account-specific access configured.
+[mcp_servers.huggingface_readonly]
+url = "https://huggingface.co/mcp?bouquet=files&gradio=none"
+enabled = true
+startup_timeout_sec = 30
+tool_timeout_sec = 45
+default_tools_approval_mode = "writes"
+enabled_tools = ["hf_fs"]
+disabled_tools = ["hf_whoami"]

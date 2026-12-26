@@ -1,0 +1,5 @@
+# Official MCP client SDK for verifying official remote integrations only.
+# No custom MCP server is implemented.
+mcp==2.4.1
+# Development-only PostgreSQL syntax validation; no database execution.
+pglast==8.9
